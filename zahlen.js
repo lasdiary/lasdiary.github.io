@@ -33,5 +33,11 @@ window.ZAHLEN = {
     ["Herkunft", [["Österreich", 52], ["Deutschland", 37], ["Schweiz", 6]]],
     ["Alter", [["25 bis 34", 34], ["35 bis 44", 24], ["45 bis 54", 15]]],
     ["Geschlecht", [["Frauen", 65], ["Männer", 13]]]
+  ],
+  // Prozent der TikTok-Follower, jeweils die größten Gruppen zuerst
+  werteTikTok: [
+    ["Herkunft", [["Deutschland", 32], ["Österreich", 32], ["Frankreich", 14]]],
+    ["Alter", [["25 bis 34", 43], ["18 bis 24", 25], ["35 bis 44", 16]]],
+    ["Geschlecht", [["Frauen", 69], ["Männer", 31]]]
   ]
 };
