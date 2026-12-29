@@ -287,8 +287,12 @@ footer .klein a{display:inline-block;padding:6px 0;text-underline-offset:4px}
 .paar.allein{grid-template-columns:minmax(0,1fr)}.paar.allein .leit{max-width:11.5em}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,20px);margin-top:var(--bt)}.duo .bild{aspect-ratio:1;border-radius:clamp(18px,2.4vw,32px)}
 .ich>img{object-position:50% 30%!important}
-.brote{background:var(--beige);overflow:hidden;padding-bottom:var(--sek)}.brote ul{list-style:none;margin:0;padding:0;display:flex;width:max-content;animation:brote 45s linear infinite}.brote.halt ul,.brote.fern ul{animation-play-state:paused}
-.brote li{margin-right:clamp(10px,1.4vw,20px)}.brote img{display:block;width:clamp(210px,24vw,340px);aspect-ratio:4/5;object-fit:cover;border-radius:clamp(18px,2vw,28px)}
-@keyframes brote{to{transform:translateX(-50%)}}
 @media(max-width:760px){.duo .bild{aspect-ratio:4/5}}
-@media(prefers-reduced-motion:reduce){.brote{overflow-x:auto}.brote ul{animation:none}.brote [aria-hidden]{display:none}}
+.show{position:relative;border-radius:clamp(20px,2.4vw,32px);overflow:hidden;aspect-ratio:5/6}.show ul{list-style:none;margin:0;padding:0;height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.show ul::-webkit-scrollbar{display:none}
+.show li{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.show img{display:block;width:100%;height:100%;object-fit:cover}
+.punkte{position:absolute;left:20px;bottom:26px;display:flex;gap:8px;padding:9px 12px;border-radius:99px;background:#321319b3}.punkte i{width:8px;height:8px;border-radius:99px;background:var(--hell);opacity:.5;transition:width .4s var(--weich),opacity .4s}.punkte i.an{width:24px;opacity:1}
+.show button{position:absolute;right:16px;bottom:16px;width:46px;height:46px;padding:14px;border:0;border-radius:50%;background:var(--hell);color:var(--rot);cursor:pointer}.show button svg{display:block;width:18px;height:18px}
+#steckbrief .themen{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1020px){#steckbrief .themen{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#steckbrief .themen{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.paar.anders .show{order:-1}}
+.duo{grid-template-columns:repeat(3,1fr)}.duo .bild{aspect-ratio:4/5}.ich>img{object-position:50% 22%!important}
+@media(max-width:760px){.duo{grid-template-columns:1fr 1fr}.duo .bild:first-child{grid-column:1/-1;aspect-ratio:1}}

@@ -53,7 +53,7 @@ $('ko').addEventListener('click',async()=>{try{await navigator.clipboard.writeTe
 }
 // Menü oben links, auf allen Seiten gleich
 {const B=document.currentScript.getAttribute('src').replace(/seite\.js.*/,''),hier=document.querySelector('.menue [aria-current]')?.textContent;
-const M=[['Start',B||'./','Alles auf einen Blick'],['Meine Arbeiten',B+'arbeiten/','Videos und Views','Arbeiten'],['Zahlen und Stimmen',B+'zahlen/','Reichweite und was Betriebe sagen'],['Mit mir zusammenarbeiten',B+'zusammenarbeit/','Ablauf, Termine, Extras','Zusammenarbeit'],['Mehr zu mir',B+'mehr-zu-mir/','Sauerteig, Migräne, Alltag'],['Podcast und Kanal',B+'#podcast','Ein Kopf Unterschied, WhatsApp'],['Anfrage',B+'#anfrage','Schreib mir']];
+const M=[['Start',B||'./','Alles auf einen Blick'],['Mehr zu mir',B+'mehr-zu-mir/','Sauerteig, Migräne, Alltag'],['Meine Arbeiten',B+'arbeiten/','Videos und Views','Arbeiten'],['Podcast und Kanal',B+'#podcast','Ein Kopf Unterschied, WhatsApp'],['Zahlen und Stimmen',B+'zahlen/','Reichweite und was Betriebe sagen'],['Mit mir zusammenarbeiten',B+'zusammenarbeit/','Ablauf, Termine, Extras','Zusammenarbeit'],['Anfrage',B+'#anfrage','Schreib mir']];
 const k=document.createElement('div');k.id='kopfleiste';k.innerHTML=`<button type="button" class="pille" id="auf" aria-haspopup="dialog"><i aria-hidden="true"></i>Menü</button><a class="pille hell" id="direkt" href="${B}#anfrage">Anfrage</a>`;
 const d=document.createElement('dialog');d.id='menue';d.setAttribute('aria-label','Menü');
 d.innerHTML=`<button type="button" class="pille hell" id="zu"><i aria-hidden="true"></i>Schließen</button><ul>${M.map(([t,h,x,n=t],i)=>`<li style="--i:${i}"><a href="${h}"${n===hier?' aria-current="page"':''}><b>${t}</b><small>${x}</small></a></li>`).join('')}</ul><p class="hand">Larissa Hermann, @lasdiary__</p>`;
@@ -66,4 +66,11 @@ let y0=scrollY;const lage=()=>{const y=scrollY,f=document.getElementById('anfrag
  k.classList.toggle('oben-an',y<innerHeight*.6);k.classList.toggle('weg',y>y0+4&&y>innerHeight*.6);if(y<y0-4||y<innerHeight*.6)k.classList.remove('weg');k.classList.toggle('ohne',!!im);if(Math.abs(y-y0)>4)y0=y};
 addEventListener('scroll',lage,{passive:true});lage();}
 // Laufband: antippen hält es an, außerhalb des Bildschirms ruht es
-{for(const l of document.querySelectorAll('.laufband,.brote')){l.addEventListener('click',()=>l.classList.toggle('halt'));new IntersectionObserver(e=>l.classList.toggle('fern',!e[0].isIntersecting)).observe(l)}}
+{for(const l of document.querySelectorAll('.laufband')){l.addEventListener('click',()=>l.classList.toggle('halt'));new IntersectionObserver(e=>l.classList.toggle('fern',!e[0].isIntersecting)).observe(l)}}
+// Diashow: läuft von selbst, lässt sich wischen und anhalten
+{const s=document.getElementById('show');if(s){const u=s.querySelector('ul'),p=[...s.querySelectorAll('.punkte i')],b=s.querySelector('button'),pause=b.innerHTML,los='<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 2.5l11 6.5-11 6.5z"/></svg>';
+let steht=matchMedia('(prefers-reduced-motion:reduce)').matches,sicht=false,letzte=0;
+const nr=()=>Math.round(u.scrollLeft/u.clientWidth),mal=()=>p.forEach((e,i)=>e.classList.toggle('an',i===nr())),knopf=()=>{b.innerHTML=steht?los:pause;b.setAttribute('aria-label',steht?'Bilder abspielen':'Bilder anhalten')};
+u.addEventListener('scroll',mal,{passive:true});for(const x of['touchstart','pointerdown','keydown'])u.addEventListener(x,()=>letzte=Date.now(),{passive:true});
+b.addEventListener('click',()=>{steht=!steht;knopf()});new IntersectionObserver(e=>sicht=e[0].isIntersecting,{threshold:.3}).observe(s);
+setInterval(()=>{if(!steht&&sicht&&Date.now()-letzte>3500)u.scrollTo({left:(nr()+1)%p.length*u.clientWidth,behavior:'smooth'})},1800);mal();knopf()}}
