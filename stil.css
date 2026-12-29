@@ -298,3 +298,4 @@ footer .klein a{display:inline-block;padding:6px 0;text-underline-offset:4px}
 @media(max-width:760px){.duo{grid-template-columns:1fr 1fr}.duo .bild:first-child{grid-column:1/-1;aspect-ratio:1}}
 .punkte{gap:6px}.punkte i{width:7px;height:7px}.punkte i.an{width:18px}
 @media(min-width:1021px){#steckbrief .themen{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1200px){#steckbrief .themen{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 24px}#steckbrief dt{align-items:flex-start;font-size:18px}}
