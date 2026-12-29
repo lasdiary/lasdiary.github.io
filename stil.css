@@ -296,3 +296,4 @@ footer .klein a{display:inline-block;padding:6px 0;text-underline-offset:4px}
 @media(max-width:760px){.paar.anders .show{order:-1}}
 .duo{grid-template-columns:repeat(3,1fr)}.duo .bild{aspect-ratio:4/5}.ich>img{object-position:50% 22%!important}
 @media(max-width:760px){.duo{grid-template-columns:1fr 1fr}.duo .bild:first-child{grid-column:1/-1;aspect-ratio:1}}
+.punkte{gap:6px}.punkte i{width:7px;height:7px}.punkte i.an{width:18px}
