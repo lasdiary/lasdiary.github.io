@@ -279,7 +279,7 @@ footer .klein a{display:inline-block;padding:6px 0;text-underline-offset:4px}
 #vielfalt .reihe{margin-top:var(--tk)}#vielfalt .folge a{font-weight:700;text-underline-offset:4px}
 .schluss .reihe{justify-content:center}#migraene,#sauerteig{scroll-margin-top:0}
 .faecher{grid-template-columns:repeat(5,minmax(0,1fr))}.fach .ichfach{--flaeche:var(--beige);--punkt:#c6ae92!important;box-shadow:none!important}
-@media(max-width:900px){.faecher{grid-template-columns:repeat(2,minmax(0,1fr))}.fach:first-child{grid-column:1/-1}}
+@media(max-width:900px){.faecher{grid-template-columns:repeat(2,minmax(0,1fr))}.fach:last-child{grid-column:1/-1}}
 @media(max-width:760px){.ich>figure{padding:0 20px 56px}.ich>figure img{width:min(290px,78vw)}.paar,.paar.anders{grid-template-columns:minmax(0,1fr)}.paar.anders .bild{order:-1}}
 @media(max-width:600px){#alltag .links a{grid-template-columns:minmax(0,1fr) 20px}#alltag .links span{grid-column:1;text-align:left;margin-top:-6px}#alltag .links svg{grid-column:2;grid-row:1}}
 .fach a.ichfach{background-color:var(--beige);background-image:radial-gradient(circle,var(--punkt) 0 var(--r),#0000 calc(var(--r) + .7px)),radial-gradient(circle,var(--punkt) 0 var(--r),#0000 calc(var(--r) + .7px));background-size:var(--g) var(--g);background-position:0 0,calc(var(--g)/2) calc(var(--g)/2)}
