@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),B=document.currentScript.getAttribute('src
 const pf='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16L16 4M7 4h9v9"/></svg>';
 // Follower, Views und Links stehen in zahlen.js und werden jede Woche aktualisiert
 const feed=[[["elastisana-m","Larissa hält einen Teller French Toast"],["shinori","Sushi-Platte mit Trockeneis"],["moji-m","Larissa isst Gyoza mit Stäbchen"],["hofhansl-m","Larissa mit Knödel, Spätzle und Rotkraut"]],[["hani-m","Larissa mit einer Frühlingsrolle"],["himbeer","Vanilleeis auf roten Bröseln mit Himbeersauce"],["taj","Larissa lacht vor zwei Schalen Curry"],["sushi","Sushi auf einer Etagere"]]];
-const {stand,zeitraum,views30,kanaele,werke,mehr,werte,werteTikTok}=window.ZAHLEN;const pkt=n=>n.toLocaleString("de-DE");
+const {stand,zeitraum,views30,kanaele,werke,mehr,werte}=window.ZAHLEN;const pkt=n=>n.toLocaleString("de-DE");
 const ig=c=>'https://www.instagram.com/reel/'+c+'/',tt=c=>'https://www.tiktok.com/@lasdiary__/video/'+c,neu='target="_blank" rel="noopener"';
 const zu=(i,t)=>`<div class="zu"><a href="${ig(i)}" ${neu}>Instagram</a><a href="${tt(t)}" ${neu}>TikTok</a></div>`;
 const bilder=(r,k)=>r.map(([b,a])=>`<li${k?' aria-hidden="true"':''}><img src="${B}img/${b}.jpg" alt="${k?'':a}"></li>`).join('');
@@ -14,7 +14,7 @@ if($('feed'))$('feed').innerHTML=feed.map(r=>`<ul>${bilder(r)}${bilder(r,1)}</ul
 if($('links'))$('links').innerHTML=kanaele.map(([n,z,w,u])=>`<li><a href="${u}" ${neu}><b>${n}</b><span>${z?pkt(z):''}<small>${w}</small></span>${pf}</a></li>`).join('');
 if($('werke'))$('werke').innerHTML=werke.slice(+($("werke").dataset.ab||0)).slice(0,$("werke").dataset.max||99).map(([b,n,o,v,i,t,a])=>`<li><a class="bild" href="${ig(i)}" ${neu} aria-label="Video über ${n} auf Instagram öffnen"><img src="${B}img/${b}.jpg" loading="lazy" alt="${a}"><em>${pkt(v)} Views</em></a><h3>${n}<small>${o}</small></h3>${zu(i,t)}</li>`).join('');
 if($('mehr'))$('mehr').innerHTML=mehr.map(([n,o,v,i,t])=>`<li><b>${n}<small>${o}</small></b><strong>${pkt(v)}</strong>${zu(i,t)}</li>`).join('');
-[['werte',werte],['werte-tiktok',werteTikTok]].forEach(([id,w])=>{if($(id)&&w)$(id).innerHTML=w.map(([t,r])=>`<div class="block"><h3>${t}</h3>${r.map(([n,p])=>`<div class="bal"><div><span>${n}</span><b>${p} %</b></div><i style="width:${p}%"></i></div>`).join('')}</div>`).join('');});
+if($('werte'))$('werte').innerHTML=werte.map(([t,r])=>`<div class="block"><h3>${t}</h3>${r.map(([n,p])=>`<div class="bal"><div><span>${n}</span><b>${p} %</b></div><i style="width:${p}%"></i></div>`).join('')}</div>`).join('');
 if($('halt')){
 const P='<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg>',S='<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 2.5l11 6.5-11 6.5z"/></svg>';
 $('halt').innerHTML=P;

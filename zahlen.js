@@ -28,16 +28,10 @@ window.ZAHLEN = {
     ["Regina Thai Cuisine", "Lustenau", 20751, "DgdO9W7CmvI", "7714779928436247830"],
     ["rhetiKUSS", "Feldkirch", 19288, "DgsrnzRKFfy", "7717006929364618518"]
   ],
-  // Prozent der Instagram-Follower
+  // Prozent der Follower auf Instagram und TikTok zusammen, nach Followerzahl gewichtet
   werte: [
-    ["Herkunft", [["Österreich", 52], ["Deutschland", 37], ["Schweiz", 6]]],
-    ["Alter", [["25 bis 34", 34], ["35 bis 44", 24], ["45 bis 54", 15]]],
-    ["Geschlecht", [["Frauen", 65], ["Männer", 13]]]
-  ],
-  // Prozent der TikTok-Follower, jeweils die größten Gruppen zuerst
-  werteTikTok: [
-    ["Herkunft", [["Deutschland", 32], ["Österreich", 32], ["Frankreich", 14]]],
-    ["Alter", [["25 bis 34", 43], ["18 bis 24", 25], ["35 bis 44", 16]]],
-    ["Geschlecht", [["Frauen", 69], ["Männer", 31]]]
+    ["Herkunft", [["Österreich", 41], ["Deutschland", 34]]],
+    ["Alter", [["25 bis 34", 39], ["35 bis 44", 19], ["18 bis 24", 19]]],
+    ["Geschlecht", [["Frauen", 67], ["Männer", 23]]]
   ]
 };
