@@ -53,17 +53,17 @@ $('ko').addEventListener('click',async()=>{try{await navigator.clipboard.writeTe
 }
 // Menü oben links, auf allen Seiten gleich
 {const B=document.currentScript.getAttribute('src').replace(/seite\.js.*/,''),hier=document.querySelector('.menue [aria-current]')?.textContent;
-const M=[['Start',B||'./','Alles auf einen Blick'],['Mehr zu mir',B+'mehr-zu-mir/','Sauerteig, Migräne, Alltag'],['Meine Arbeiten',B+'arbeiten/','Videos und Views','Arbeiten'],['Podcast und Kanal',B+'#podcast','Ein Kopf Unterschied, WhatsApp'],['Zahlen und Stimmen',B+'zahlen/','Reichweite und was Betriebe sagen'],['Mit mir zusammenarbeiten',B+'zusammenarbeit/','Ablauf, Termine, Extras','Zusammenarbeit'],['Anfrage',B+'#anfrage','Schreib mir']];
-const k=document.createElement('div');k.id='kopfleiste';k.innerHTML=`<button type="button" class="pille" id="auf" aria-haspopup="dialog"><i aria-hidden="true"></i>Menü</button><a class="pille hell" id="direkt" href="${B}#anfrage">Anfrage</a>`;
+const M=[['Start',B||'./','Alles auf einen Blick'],['Mehr zu mir',B+'mehr-zu-mir/','Sauerteig, Migräne, Alltag'],['Meine Arbeiten',B+'arbeiten/','Videos und Views','Arbeiten'],['Meine Kanäle',B+'#kanaele','TikTok, Instagram, Podcast, WhatsApp'],['Zahlen und Stimmen',B+'zahlen/','Reichweite und was Betriebe sagen'],['Mit mir zusammenarbeiten',B+'zusammenarbeit/','Ablauf, Termine, Extras','Zusammenarbeit'],['Anfrage',B+'#anfrage','Schreib mir']];
+const k=document.createElement('div');k.id='kopfleiste';k.innerHTML=`<button type="button" class="pille" id="auf" aria-haspopup="dialog"><i aria-hidden="true"></i>Menü</button>`;const j=document.createElement('a');j.id='jetzt';j.className='pille';j.href=B+'#anfrage';j.textContent='Jetzt zusammenarbeiten';
 const d=document.createElement('dialog');d.id='menue';d.setAttribute('aria-label','Menü');
 d.innerHTML=`<button type="button" class="pille hell" id="zu"><i aria-hidden="true"></i>Schließen</button><ul>${M.map(([t,h,x,n=t],i)=>`<li style="--i:${i}"><a href="${h}"${n===hier?' aria-current="page"':''}><b>${t}</b><small>${x}</small></a></li>`).join('')}</ul><p class="hand">Larissa Hermann, @lasdiary__</p>`;
-document.body.prepend(k);document.body.append(d);document.documentElement.classList.add('mm');
+document.body.prepend(k);document.body.append(j,d);document.documentElement.classList.add('mm');
 const zu=()=>d.close();
 k.firstChild.addEventListener('click',()=>{d.showModal();document.documentElement.classList.add('fest')});
 d.addEventListener('close',()=>document.documentElement.classList.remove('fest'));
 d.querySelector('#zu').addEventListener('click',zu);d.querySelectorAll('a').forEach(a=>a.addEventListener('click',zu));
 let y0=scrollY;const lage=()=>{const y=scrollY,f=document.getElementById('anfrage'),im=f&&f.getBoundingClientRect().top<innerHeight*.6;
- k.classList.toggle('oben-an',y<innerHeight*.6);k.classList.toggle('weg',y>y0+4&&y>innerHeight*.6);if(y<y0-4||y<innerHeight*.6)k.classList.remove('weg');k.classList.toggle('ohne',!!im);if(Math.abs(y-y0)>4)y0=y};
+ k.classList.toggle('oben-an',y<innerHeight*.6);k.classList.toggle('weg',y>y0+4&&y>innerHeight*.6);if(y<y0-4||y<innerHeight*.6)k.classList.remove('weg');j.classList.toggle('ohne',!!im);if(Math.abs(y-y0)>4)y0=y};
 addEventListener('scroll',lage,{passive:true});lage();}
 // Laufband: antippen hält es an, außerhalb des Bildschirms ruht es
 {for(const l of document.querySelectorAll('.laufband')){l.addEventListener('click',()=>l.classList.toggle('halt'));new IntersectionObserver(e=>l.classList.toggle('fern',!e[0].isIntersecting)).observe(l)}}
