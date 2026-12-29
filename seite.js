@@ -63,7 +63,7 @@ k.firstChild.addEventListener('click',()=>{d.showModal();document.documentElemen
 d.addEventListener('close',()=>document.documentElement.classList.remove('fest'));
 d.querySelector('#zu').addEventListener('click',zu);d.querySelectorAll('a').forEach(a=>a.addEventListener('click',zu));
 let y0=scrollY;const lage=()=>{const y=scrollY,f=document.getElementById('anfrage')||document.querySelector('.schluss'),im=f&&f.getBoundingClientRect().top<innerHeight*.6&&f.getBoundingClientRect().bottom>90;
- k.classList.toggle('oben-an',y<innerHeight*.6);k.classList.toggle('weg',y>y0+4&&y>innerHeight*.6);if(y<y0-4||y<innerHeight*.6)k.classList.remove('weg');j.classList.toggle('ohne',!!im);if(Math.abs(y-y0)>4)y0=y};
+ k.classList.toggle('oben-an',y<innerHeight*.6);k.classList.toggle('weg',y>y0+4&&y>innerHeight*.6);if(y<y0-4||y<innerHeight*.6)k.classList.remove('weg');const hr=document.querySelector('header .reihe');j.classList.toggle('ohne',!!im||!!hr&&hr.getBoundingClientRect().bottom>0);if(Math.abs(y-y0)>4)y0=y};
 addEventListener('scroll',lage,{passive:true});lage();}
 // Laufband: antippen hält es an, außerhalb des Bildschirms ruht es
 {for(const l of document.querySelectorAll('.laufband')){l.addEventListener('click',()=>l.classList.toggle('halt'));new IntersectionObserver(e=>l.classList.toggle('fern',!e[0].isIntersecting)).observe(l)}}
