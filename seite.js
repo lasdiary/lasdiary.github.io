@@ -73,4 +73,4 @@ let steht=matchMedia('(prefers-reduced-motion:reduce)').matches,sicht=false,letz
 const nr=()=>Math.round(u.scrollLeft/u.clientWidth),mal=()=>p.forEach((e,i)=>e.classList.toggle('an',i===nr())),knopf=()=>{b.innerHTML=steht?los:pause;b.setAttribute('aria-label',steht?'Bilder abspielen':'Bilder anhalten')};
 u.addEventListener('scroll',mal,{passive:true});for(const x of['touchstart','pointerdown','keydown'])u.addEventListener(x,()=>letzte=Date.now(),{passive:true});
 b.addEventListener('click',()=>{steht=!steht;knopf()});new IntersectionObserver(e=>sicht=e[0].isIntersecting,{threshold:.3}).observe(s);
-setInterval(()=>{if(!steht&&sicht&&Date.now()-letzte>3500){const n=(nr()+1)%p.length;u.scrollTo({left:n*u.clientWidth,behavior:n?'smooth':'instant'})}},1800);mal();knopf()}}
+setInterval(()=>{if(!steht&&sicht&&Date.now()-letzte>2500){const n=(nr()+1)%p.length;u.scrollTo({left:n*u.clientWidth,behavior:n?'smooth':'instant'})}},1000);mal();knopf()}}
