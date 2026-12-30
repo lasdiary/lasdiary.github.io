@@ -75,15 +75,3 @@ u.addEventListener('scroll',mal,{passive:true});for(const x of['touchstart','poi
 b.addEventListener('click',()=>{steht=!steht;knopf()});new IntersectionObserver(e=>sicht=e[0].isIntersecting,{threshold:.3}).observe(s);
 setInterval(()=>{if(!steht&&sicht&&Date.now()-letzte>2500){const n=(nr()+1)%p.length;u.scrollTo({left:n*u.clientWidth,behavior:n?'smooth':'instant'})}},1000);mal();knopf()}}
 
-// Besucherzählung ohne Cookies: übermittelt nur Seite, Bio-Link und Anfrage-Klicks an GoatCounter. Abschalten geht im Datenschutz.
-{const aus=()=>{try{return localStorage.getItem('nicht-zaehlen')==='1'}catch{return false}};
-const zaehl=(p,t,r,e)=>{if(location.hostname!=='lasdiary.github.io'||navigator.globalPrivacyControl||aus())return;
-const q=new URLSearchParams({p,t,rnd:Math.random().toString(36).slice(2,7)});if(r)q.set('r',r);if(e)q.set('e','true');if(navigator.webdriver)q.set('b','153');
-fetch('https://lasdiary.goatcounter.com/count?'+q,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})};
-const von={instagram:'Instagram-Bio',tiktok:'TikTok-Bio',whatsapp:'WhatsApp',linkedin:'LinkedIn',mail:'Mail'}[(new URLSearchParams(location.search).get('ref')||'').toLowerCase()];
-const nf=document.title.startsWith('Seite nicht gefunden')||document.documentElement.dataset.seite==='404';
-zaehl(nf?'/404':location.pathname.replace(/index\.html$/,''),document.title,von);
-document.addEventListener('click',ev=>{const a=ev.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
-const n=a.id==='ma'?'anfrage-mail':h.includes('ig.me/')?'anfrage-instagram':h.endsWith('#anfrage')?'anfrage-button':0;if(n)zaehl(n,n,'',1)});
-const b=document.getElementById('zaehlung');if(b){const mal=()=>b.textContent=aus()?'Wieder mitzählen':'Mich nicht mitzählen';b.hidden=false;mal();
-b.addEventListener('click',()=>{try{aus()?localStorage.removeItem('nicht-zaehlen'):localStorage.setItem('nicht-zaehlen','1')}catch{}mal();document.getElementById('zaehlung-info').textContent=aus()?'Erledigt, deine Besuche auf diesem Gerät werden nicht mehr gezählt.':'Deine Besuche werden wieder mitgezählt.'})}}
