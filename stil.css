@@ -325,3 +325,4 @@ footer{padding-bottom:110px}
 #uebersicht{padding-bottom:var(--sek,72px)!important}#ok{margin:0;min-height:0}#ok:not(:empty){margin-top:14px}#ok+.hinweis{margin-top:18px}
 #ablauf .fragen,#ablauf .fragen details{border-color:#ede3d766}#ablauf summary b{display:inline-block;width:1.7em;color:#9db2c7;font-weight:600}#ablauf .fragen p{padding-left:calc(clamp(20px,2vw,27px)*1.7)}
 .btn[hidden]{display:none}#recht>div>p+p{margin-top:8px}@media(min-width:761px){#recht>div>p{grid-column:2}}
+#recht>.agbvor{font-size:18px;margin:0 0 32px}@media print{.menue,#recht .menue,.kopfleiste,.pille,.hand,.agbvor{display:none!important}body,#recht{background:#fff!important;color:#000}#recht{padding:0}#recht h1{font-size:34px;margin:0 0 14px}#recht>div{display:block;break-inside:avoid;padding:9px 0;border-top:0}#recht h2{font-size:14px;margin:0 0 3px}#recht p{font-size:12px;line-height:1.45;max-width:none}footer{display:none}}
